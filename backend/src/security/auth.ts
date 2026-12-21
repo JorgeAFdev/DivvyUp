@@ -34,7 +34,7 @@ export const createAuth = () =>
     betterAuth({
         baseURL: process.env.BETTER_AUTH_URL,
         secret: process.env.BETTER_AUTH_SECRET,
-        // mongoose and the adapter resolve different mongodb majors (pinned to one
+        // mongoose and the adapter can resolve different mongodb versions (pinned to one
         // in pnpm-workspace.yaml), so the cast is types only. Db comes from the
         // adapter signature to avoid importing 'mongodb' (not a backend dep).
         // transaction:false: mongoose's Db is not a MongoClient and the local

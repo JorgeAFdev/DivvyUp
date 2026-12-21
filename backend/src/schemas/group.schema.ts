@@ -76,11 +76,10 @@ GroupSchema.statics.newInviteCode = function () {
   return crypto.randomBytes(16).toString('base64url');
 };
 
-GroupSchema.pre('validate', function (next) {
+GroupSchema.pre('validate', function () {
   if (!this.inviteCode) {
     this.inviteCode = (this.constructor as GroupModel).newInviteCode();
   }
-  next();
 });
 
 const Group = mongoose.model<GroupDoc, GroupModel>('Group', GroupSchema);
