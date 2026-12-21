@@ -111,7 +111,7 @@ const updateExpense = async (req: Request, res: Response) => {
             paidBy,
             participants: splitEvenly(participants, totalAmount),
         },
-            { new: true }
+            { returnDocument: 'after' }
         );
 
         // Null when the expense was deleted between the findOne above and this
